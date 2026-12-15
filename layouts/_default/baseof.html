@@ -3,15 +3,12 @@
 {{- end -}}
 
 <!DOCTYPE html>
-<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}">
+{{- $theme := site.Params.defaultTheme | default "auto" }}
+<html lang="{{ site.Language }}" dir="{{ .Language.LanguageDirection | default "auto" }}" data-theme="{{ $theme }}">
 
 <head>
     {{- partial "head.html" . }}
 </head>
-  {{ if or .IsHome (eq .RelPermalink "/contact/") }}
-    {{ partial "floating-logos.html" . }}
-  {{ end }}
-
 <body class="
 {{- if (or (ne .Kind `page` ) (eq .Layout `archives`) (eq .Layout `search`)) -}}
 {{- print "list" -}}
@@ -20,11 +17,16 @@
 {{- print " dark" }}
 {{- end -}}
 " id="top">
+    {{- partial "ambient-scene.html" . }}
     {{- partialCached "header.html" . .Page -}}
     <main class="main">
         {{- block "main" . }}{{ end }}
     </main>
+    {{- if or .IsHome (eq .RelPermalink "/contact/") }}
+    {{- partial "floating-logos.html" . }}
+    {{- end }}
     {{ partialCached "footer.html" . .Layout .Kind (.Param "hideFooter") (.Param "ShowCodeCopyButtons") -}}
+    <script type="module" src="{{ "js/particle-ocean.js" | relURL }}"></script>
 </body>
 
 </html>

@@ -1,90 +1,37 @@
-<style>
-  /* Reset and base styles */
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-
-  /* Outer container: fixed to the bottom with overflow hidden */
-  .floating-logo-bar {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    width: 100%;
-    height: 120px;
-    overflow: hidden;
-    background: transparent;
-    pointer-events: none;
-  }
-
-  /* The track that will slide and contain two copies of logos */
-  .logo-track {
-    display: flex;
-    width: max-content;
-    animation: scroll 35s linear infinite;
-  }
-
-  /* Wrapper for the logos so that we can clone it */
-  .logos-slide {
-    display: flex;
-    flex-shrink: 0;
-  }
-
-  /* Logo styles with spacing between them */
-  .logos-slide img {
-    height: 50px;
-    margin: 0 40px;
-    flex-shrink: 0;
-    object-fit: contain;
-  }
-
-  @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(-50%);
-    }
-  }
-
-  .floating-logo-bar:hover .logo-track {
-    animation-play-state: paused;
-  }
-</style>
-
-<div class="floating-logo-bar">
-  <div class="logo-track">
+<section class="floating-logo-bar" aria-label="Organizations and communities">
+  <div class="logos-track">
     <div class="logos-slide">
-      <img src="/duolingo.png" alt="duolingo">
-      <img src="/BritishCouncil.png" alt="BritishCouncil">
-      <img src="/BITM.png" alt="BITM">
-      <img src="/cvut.png" alt="cvut">
-      <img src="/TalTech.png" alt="TalTech">
-      <img src="/EPFL.png" alt="EPFL">
-      <img src="/utia.png" alt="UTIA">
-      <img src="/eli.png" alt="ELI">
-      <img src="/LV.png" alt="LV">
-      <img src="/DowLogo.png" alt="DowLogo">
-      <img src="/GLP.png" alt="GLP">
-      <img src="/hpe.png" alt="hpe">
-      <img src="/Mastarcard.png" alt="Mastarcard">
-      <img src="/Omega.png" alt="Omega">
-      <img src="/Ralph.png" alt="Ralph">
-      <img src="/tiffany.png" alt="tiffany">
-      <img src="/burberry.png" alt="burberry">
-      <img src="/nhcity.png" alt="nhcity">
-      <img src="/prologis.png" alt="prologis">
-      <img src="/reconext.png" alt="reconext">
-      <img src="/ESNCTU.png" alt="ESNCTU">
+      <img src="{{ "duolingo.png" | relURL }}" alt="Duolingo" width="64" height="36" loading="lazy">
+      <img src="{{ "BritishCouncil.png" | relURL }}" alt="British Council" width="64" height="36" loading="lazy">
+      <img src="{{ "BITM.png" | relURL }}" alt="BITM" width="64" height="36" loading="lazy">
+      <img src="{{ "cvut.png" | relURL }}" alt="CTU Prague" width="64" height="36" loading="lazy">
+      <img src="{{ "TalTech.png" | relURL }}" alt="TalTech" width="64" height="36" loading="lazy">
+      <img src="{{ "EPFL.png" | relURL }}" alt="EPFL" width="64" height="36" loading="lazy">
+      <img src="{{ "utia.png" | relURL }}" alt="UTIA" width="64" height="36" loading="lazy">
+      <img src="{{ "eli.png" | relURL }}" alt="ELI Beamlines" width="64" height="36" loading="lazy">
+      <img src="{{ "LV.png" | relURL }}" alt="Louis Vuitton" width="64" height="36" loading="lazy">
+      <img src="{{ "DowLogo.png" | relURL }}" alt="Dow" width="64" height="36" loading="lazy">
+      <img src="{{ "GLP.png" | relURL }}" alt="GLP" width="64" height="36" loading="lazy">
+      <img src="{{ "hpe.png" | relURL }}" alt="Hewlett Packard Enterprise" width="64" height="36" loading="lazy">
+      <img src="{{ "Mastarcard.png" | relURL }}" alt="Mastercard" width="64" height="36" loading="lazy">
+      <img src="{{ "Omega.png" | relURL }}" alt="Omega" width="64" height="36" loading="lazy">
+      <img src="{{ "Ralph.png" | relURL }}" alt="Ralph Lauren" width="64" height="36" loading="lazy">
+      <img src="{{ "tiffany.png" | relURL }}" alt="Tiffany &amp; Co." width="64" height="36" loading="lazy">
+      <img src="{{ "burberry.png" | relURL }}" alt="Burberry" width="64" height="36" loading="lazy">
+      <img src="{{ "nhcity.png" | relURL }}" alt="NH City" width="64" height="36" loading="lazy">
+      <img src="{{ "prologis.png" | relURL }}" alt="Prologis" width="64" height="36" loading="lazy">
+      <img src="{{ "reconext.png" | relURL }}" alt="Reconext" width="64" height="36" loading="lazy">
+      <img src="{{ "ESNCTU.png" | relURL }}" alt="ESN CTU" width="64" height="36" loading="lazy">
     </div>
   </div>
-</div>
-
+</section>
 <script>
-  // Clone the logos-slide element and append it to the logo-track
-  const logosSlide = document.querySelector('.logos-slide');
-  const logoTrack = document.querySelector('.logo-track');
-  const clone = logosSlide.cloneNode(true);
-  logoTrack.appendChild(clone);
+  const logoTrack = document.querySelector(".logos-track");
+  const logoSlide = logoTrack && logoTrack.querySelector(".logos-slide");
+  if (logoTrack && logoSlide) {
+    const logoClone = logoSlide.cloneNode(true);
+    logoClone.setAttribute("aria-hidden", "true");
+    logoClone.querySelectorAll("img").forEach((image) => image.setAttribute("alt", ""));
+    logoTrack.appendChild(logoClone);
+  }
 </script>

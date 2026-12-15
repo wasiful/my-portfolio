@@ -1,6 +1,6 @@
 baseURL = 'https://wasiful.netlify.app/'
 languageCode = 'en-us'
-title = 'Wasif - Portfolio'
+title = 'Wasif Portfolio'
 theme = 'PaperMod'
 
 [params]
@@ -11,7 +11,7 @@ theme = 'PaperMod'
   ShowBreadCrumbs = true
   ShowCodeCopyButtons = true
   ShowPostNavLinks = true
-  defaultTheme = "auto"
+  defaultTheme = "dark"
   DateFormat = "January 2, 2006"
 
   email = "wasiful2016@gmail.com"
@@ -31,7 +31,7 @@ theme = 'PaperMod'
 [params.profileMode]
   enabled = true
   title = "Wasif"
-  subtitle = "IT Infrastructure Engineer • QA Test Operator • Scientific Data Analysis • Researcher in Physics"
+  subtitle = "IT Infrastructure Engineer • QA Test Operator • Scientific Data Analysis"
   imageUrl = "profile.jpg"
   imageWidth = 120
   imageHeight = 120
@@ -79,3 +79,4 @@ theme = 'PaperMod'
     weight = 4
 [params.assets]
 favicon = "/favicon.png"
+theme_color = "#07111f"

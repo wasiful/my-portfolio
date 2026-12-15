@@ -11,3 +11,6 @@ node_modules/
 # OS junk
 .DS_Store
 Thumbs.dbgit_push_ignore.ps1
+git_push_ignore.ps1
+new implementation.txt
+webarchitecture.txt
